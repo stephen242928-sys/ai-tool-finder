@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -12,6 +13,7 @@ module.exports = {
         'dark-bg': '#0a0a0f',
         'dark-surface': '#13131a',
         'dark-elevated': '#1a1a24',
+        'fg': 'rgb(var(--fg) / <alpha-value>)',
         'accent-cyan': '#00e5ff',
         'accent-purple': '#a855f7',
         'accent-pink': '#ec4899',

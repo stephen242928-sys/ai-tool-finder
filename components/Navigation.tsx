@@ -1,5 +1,6 @@
 'use client';
 
+import ThemeToggle from './ThemeToggle';
 import { useState } from 'react';
 import { Menu, X, Sparkles, Bookmark, History, GitCompare, User } from 'lucide-react';
 
@@ -23,17 +24,17 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 glass-strong border-b border-white/10">
+    <nav className="sticky top-0 z-50 glass-strong border-b border-fg/10">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-white" />
+              <Sparkles className="w-6 h-6 text-fg" />
             </div>
             <div>
               <h1 className="text-xl font-bold gradient-text">AI Tool Finder</h1>
-              <p className="text-xs text-gray-500 hidden sm:block">Discover the best AI tools</p>
+              <p className="text-xs text-fg/45 hidden sm:block">Discover the best AI tools</p>
             </div>
           </div>
 
@@ -45,8 +46,8 @@ export default function Navigation() {
                 href={item.href}
                 className={`text-sm font-medium transition-colors ${
                   item.active
-                    ? 'text-white'
-                    : 'text-gray-400 hover:text-white'
+                    ? 'text-fg'
+                    : 'text-fg/60 hover:text-fg'
                 }`}
               >
                 {item.name}
@@ -59,7 +60,7 @@ export default function Navigation() {
             {futureFeatures.map((feature) => (
               <button
                 key={feature.name}
-                className="relative p-2 rounded-lg hover:bg-white/5 transition-colors text-gray-400 hover:text-white group"
+                className="relative p-2 rounded-lg hover:bg-fg/5 transition-colors text-fg/60 hover:text-fg group"
                 title={feature.name}
               >
                 <feature.icon className="w-5 h-5" />
@@ -71,31 +72,35 @@ export default function Navigation() {
               </button>
             ))}
             
-            <div className="h-6 w-px bg-white/10 mx-2" />
+            <ThemeToggle />
+            <div className="h-6 w-px bg-fg/10 mx-2" />
             
-            <button className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm font-medium text-gray-300 hover:text-white flex items-center gap-2">
+            <button className="px-4 py-2 rounded-lg bg-fg/5 hover:bg-fg/10 transition-colors text-sm font-medium text-fg/80 hover:text-fg flex items-center gap-2">
               <User className="w-4 h-4" />
               Sign In
             </button>
           </div>
 
           {/* Mobile menu button */}
+          <div className="lg:hidden flex items-center gap-1">
+          <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors"
+            className="md:hidden p-2 rounded-lg hover:bg-fg/5 transition-colors"
           >
             {mobileMenuOpen ? (
-              <X className="w-6 h-6 text-white" />
+              <X className="w-6 h-6 text-fg" />
             ) : (
-              <Menu className="w-6 h-6 text-white" />
+              <Menu className="w-6 h-6 text-fg" />
             )}
           </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 animate-slide-down">
+        <div className="md:hidden border-t border-fg/10 animate-slide-down">
           <div className="px-4 py-4 space-y-3">
             {navItems.map((item) => (
               <a
@@ -103,15 +108,15 @@ export default function Navigation() {
                 href={item.href}
                 className={`block px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   item.active
-                    ? 'bg-white/5 text-white'
-                    : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                    ? 'bg-fg/5 text-fg'
+                    : 'text-fg/60 hover:bg-fg/5 hover:text-fg'
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.name}
               </a>
             ))}
-            <div className="pt-3 border-t border-white/10">
+            <div className="pt-3 border-t border-fg/10">
               <button className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-white text-sm font-medium">
                 Sign In
               </button>

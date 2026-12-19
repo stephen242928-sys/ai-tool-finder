@@ -17,10 +17,10 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-fg mb-4">
             Explore by <span className="gradient-text">Category</span>
           </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg text-fg/60 max-w-2xl mx-auto">
             Browse AI tools organized by use case to find exactly what you need
           </p>
         </div>
@@ -48,11 +48,11 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
 
                 {/* Category info */}
                 <div className="mb-4">
-                  <h3 className="text-xl font-semibold text-white mb-2 flex items-center justify-between">
+                  <h3 className="text-xl font-semibold text-fg mb-2 flex items-center justify-between">
                     {category.name}
-                    <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
+                    <ArrowRight className="w-5 h-5 text-fg/60 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
                   </h3>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-fg/60">
                     {category.description}
                   </p>
                 </div>
@@ -60,7 +60,7 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
                 {/* Tool count */}
                 <div className="flex items-center gap-2">
                   <div className={`h-1 flex-1 rounded-full bg-gradient-to-r ${category.gradient} opacity-30`} />
-                  <span className="text-xs text-gray-500 font-medium">
+                  <span className="text-xs text-fg/45 font-medium">
                     {category.toolCount} tools
                   </span>
                 </div>

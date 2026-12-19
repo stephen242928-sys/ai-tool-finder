@@ -146,10 +146,10 @@ export default function Home() {
       <section className="py-20 px-4 bg-gradient-to-b from-transparent to-dark-100/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-fg mb-4">
               Coming <span className="gradient-text">Soon</span>
             </h2>
-            <p className="text-lg text-gray-400">
+            <p className="text-lg text-fg/60">
               We're working on exciting new features
             </p>
           </div>
@@ -183,10 +183,10 @@ export default function Home() {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-lg font-semibold text-white mb-2">
+                <h3 className="text-lg font-semibold text-fg mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-sm text-gray-400">{feature.description}</p>
+                <p className="text-sm text-fg/60">{feature.description}</p>
               </div>
             ))}
           </div>

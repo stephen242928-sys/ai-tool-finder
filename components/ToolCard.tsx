@@ -37,11 +37,11 @@ export default function ToolCard({ tool }: ToolCardProps) {
         {/* Logo and header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 flex items-center justify-center text-2xl border border-white/10">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 flex items-center justify-center text-2xl border border-fg/10">
               {tool.logo}
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
                 {tool.name}
                 {tool.verified && (
                   <span className="text-cyan-400" title="Verified">
@@ -49,13 +49,13 @@ export default function ToolCard({ tool }: ToolCardProps) {
                   </span>
                 )}
               </h3>
-              <p className="text-xs text-gray-400">{tool.category}</p>
+              <p className="text-xs text-fg/60">{tool.category}</p>
             </div>
           </div>
         </div>
         
         {/* Description */}
-        <p className="text-sm text-gray-300 mb-4 line-clamp-2">
+        <p className="text-sm text-fg/80 mb-4 line-clamp-2">
           {tool.description}
         </p>
         
@@ -64,7 +64,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
           {tool.tags.slice(0, 3).map((tag, index) => (
             <span
               key={index}
-              className="text-xs px-2 py-1 rounded-full bg-white/5 text-gray-400 border border-white/10"
+              className="text-xs px-2 py-1 rounded-full bg-fg/5 text-fg/60 border border-fg/10"
             >
               {tag}
             </span>
@@ -76,11 +76,11 @@ export default function ToolCard({ tool }: ToolCardProps) {
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-              <span className="text-sm font-semibold text-white">
+              <span className="text-sm font-semibold text-fg">
                 {tool.rating.toFixed(1)}
               </span>
             </div>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-fg/60">
               ({tool.reviewCount.toLocaleString()})
             </span>
           </div>

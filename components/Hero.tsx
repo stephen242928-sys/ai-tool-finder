@@ -53,18 +53,18 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6 animate-slide-down">
           <Sparkles className="w-4 h-4 text-cyan-400" />
-          <span className="text-sm text-gray-300">Discover 25+ AI Tools & Growing</span>
+          <span className="text-sm text-fg/80">Discover 25+ AI Tools & Growing</span>
         </div>
 
         {/* Main heading */}
         <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
           <span className="gradient-text">Find the Perfect</span>
           <br />
-          <span className="text-white">AI Tool for Your Needs</span>
+          <span className="text-fg">AI Tool for Your Needs</span>
         </h1>
 
         {/* Subheading */}
-        <p className="text-lg md:text-xl text-gray-400 mb-12 max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '0.1s' }}>
+        <p className="text-lg md:text-xl text-fg/60 mb-12 max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '0.1s' }}>
           Explore our curated collection of AI-powered tools to boost your productivity,
           creativity, and efficiency. From writing to coding, we've got you covered.
         </p>
@@ -75,7 +75,7 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
             <div className="glass-strong rounded-2xl p-2 flex items-center gap-2 glow-hover">
               {/* Search icon */}
               <div className="pl-4">
-                <Search className="w-5 h-5 text-gray-400" />
+                <Search className="w-5 h-5 text-fg/60" />
               </div>
 
               {/* Input */}
@@ -88,16 +88,16 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
                 }}
                 onBlur={() => setIsTyping(false)}
                 placeholder={placeholder}
-                className="flex-1 bg-transparent border-none outline-none text-white placeholder-gray-500 text-lg px-2 py-3"
+                className="flex-1 bg-transparent border-none outline-none text-fg placeholder-fg/45 text-lg px-2 py-3"
               />
 
               {/* Voice input (UI only) */}
               <button
                 type="button"
-                className="p-3 rounded-xl hover:bg-white/5 transition-colors"
+                className="p-3 rounded-xl hover:bg-fg/5 transition-colors"
                 title="Voice search (coming soon)"
               >
-                <Mic className="w-5 h-5 text-gray-400" />
+                <Mic className="w-5 h-5 text-fg/60" />
               </button>
 
               {/* Search button */}
@@ -113,12 +113,12 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
 
         {/* Quick search suggestions */}
         <div className="mt-8 flex flex-wrap gap-3 justify-center animate-fade-in" style={{ animationDelay: '0.3s' }}>
-          <span className="text-sm text-gray-500">Popular:</span>
+          <span className="text-sm text-fg/45">Popular:</span>
           {searchSuggestions.slice(0, 4).map((suggestion, index) => (
             <button
               key={index}
               onClick={() => handleQuickSearch(suggestion)}
-              className="text-sm px-4 py-2 rounded-full glass hover:bg-white/10 text-gray-300 hover:text-white transition-all duration-300"
+              className="text-sm px-4 py-2 rounded-full glass hover:bg-fg/10 text-fg/80 hover:text-fg transition-all duration-300"
             >
               {suggestion}
             </button>

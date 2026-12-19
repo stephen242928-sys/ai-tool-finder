@@ -74,7 +74,7 @@ export default function CategoriesGrid({ onCategorySelect }: CategoriesGridProps
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
             Explore by <span className="text-gradient">Category</span>
           </h2>
-          <p className="text-xl text-text-secondary max-w-2xl mx-auto">
+          <p className="text-xl text-fg/60 max-w-2xl mx-auto">
             Browse AI tools organized by their primary use case
           </p>
         </motion.div>
@@ -100,12 +100,12 @@ export default function CategoriesGrid({ onCategorySelect }: CategoriesGridProps
                 </div>
 
                 {/* Name */}
-                <h3 className="font-display font-bold text-lg mb-2 text-text-primary group-hover:text-accent-cyan transition-colors">
+                <h3 className="font-display font-bold text-lg mb-2 text-fg group-hover:text-accent-cyan transition-colors">
                   {category.name}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-text-secondary line-clamp-2">
+                <p className="text-sm text-fg/60 line-clamp-2">
                   {category.description}
                 </p>
 

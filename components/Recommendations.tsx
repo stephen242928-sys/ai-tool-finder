@@ -45,10 +45,10 @@ export default function Recommendations({
         <div className="max-w-7xl mx-auto">
           <div className="glass rounded-2xl p-12 text-center">
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-semibold text-white mb-2">
+            <h3 className="text-2xl font-semibold text-fg mb-2">
               No tools found
             </h3>
-            <p className="text-gray-400">
+            <p className="text-fg/60">
               Try adjusting your filters or search query
             </p>
           </div>
@@ -68,11 +68,11 @@ export default function Recommendations({
             ) : (
               <Sparkles className="w-6 h-6 text-cyan-400" />
             )}
-            <h2 className="text-3xl md:text-4xl font-bold text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-fg">
               {sectionTitle}
             </h2>
           </div>
-          <p className="text-gray-400">
+          <p className="text-fg/60">
             {sectionSubtitle}
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function Recommendations({
         {/* Load more hint (structure for future pagination) */}
         {tools.length >= 6 && (
           <div className="mt-12 text-center">
-            <button className="glass px-8 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+            <button className="glass px-8 py-3 rounded-xl text-fg/80 hover:text-fg hover:bg-fg/5 transition-all duration-300">
               Load More Tools
             </button>
           </div>
