@@ -18,7 +18,7 @@ npm install
 ```
 
 This will install:
-- Next.js 14
+- Next.js 16
 - React 18
 - TypeScript
 - Tailwind CSS

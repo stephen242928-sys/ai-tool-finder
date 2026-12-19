@@ -305,4 +305,4 @@ page.tsx
 **Total Files:** 30+
 **Total Lines:** ~3,800+
 **Languages:** TypeScript, CSS, Markdown
-**Framework:** Next.js 14 (App Router)
+**Framework:** Next.js 16 (App Router)

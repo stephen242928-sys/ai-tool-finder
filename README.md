@@ -12,7 +12,7 @@ A modern, production-ready web application for discovering and exploring AI-powe
 - 🎨 **Modern UI** - Futuristic SaaS design with glassmorphism effects
 - 📱 **Fully Responsive** - Works seamlessly on all devices
 - 🌙 **Dark Mode** - Beautiful dark theme by default
-- ⚡ **Fast Performance** - Optimized with Next.js 14 App Router
+- ⚡ **Fast Performance** - Optimized with Next.js 16 App Router
 - 🎭 **Smooth Animations** - Delightful micro-interactions
 - 📊 **25+ AI Tools** - Curated collection across multiple categories
 
@@ -40,7 +40,7 @@ A modern, production-ready web application for discovering and exploring AI-powe
 
 ## 🛠️ Tech Stack
 
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Icons:** Lucide React

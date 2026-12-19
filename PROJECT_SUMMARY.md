@@ -25,7 +25,7 @@ A **production-ready** Next.js web application with:
 - **Documentation:** 4 comprehensive guides
 
 ### 🛠️ Tech Stack
-- Next.js 14 (App Router)
+- Next.js 16 (App Router)
 - React 18
 - TypeScript
 - Tailwind CSS
