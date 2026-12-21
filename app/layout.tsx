@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { LanguageProvider } from '@/lib/i18n';
 
 /**
  * Root Layout - Application wrapper with metadata
  */
 export const metadata: Metadata = {
-  title: 'AI Tool Finder - Discover the Best AI Tools',
-  description: 'Explore our curated collection of AI-powered tools to boost your productivity, creativity, and efficiency. From writing to coding, find the perfect AI tool for your needs.',
+  title: 'AI Tool Finder - Eng yaxshi AI vositalarni toping',
+  description: "Ish, o'qish va ijod uchun tanlab olingan AI vositalar katalogi: yozish, rasm, video, dasturlash, audio va tadqiqot.",
   keywords: 'AI tools, artificial intelligence, productivity, writing tools, image generation, video creation, coding tools, marketing tools',
   authors: [{ name: 'AI Tool Finder Team' }],
   openGraph: {
-    title: 'AI Tool Finder - Discover the Best AI Tools',
-    description: 'Find the perfect AI tool for your needs from our curated collection',
+    title: 'AI Tool Finder - Eng yaxshi AI vositalarni toping',
+    description: "O'zingizga mos AI vositani tanlab olingan katalogdan toping",
     type: 'website',
   },
 };
@@ -24,12 +25,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" data-palette="aurora" suppressHydrationWarning>
+    <html lang="uz" data-theme="dark" data-palette="aurora" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

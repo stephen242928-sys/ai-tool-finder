@@ -2,6 +2,8 @@
 
 import ThemeToggle from './ThemeToggle';
 import PalettePicker from './PalettePicker';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useI18n } from '@/lib/i18n';
 import { useState } from 'react';
 import { Menu, X, Sparkles, Bookmark, History, GitCompare, User } from 'lucide-react';
 
@@ -10,32 +12,33 @@ import { Menu, X, Sparkles, Bookmark, History, GitCompare, User } from 'lucide-r
  * Future features: Auth, bookmarks, history, comparison
  */
 export default function Navigation() {
+  const { t } = useI18n();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: 'Explore', href: '#', active: true },
-    { name: 'Categories', href: '#categories' },
-    { name: 'Trending', href: '#trending' },
+    { name: t('nav.explore'), href: '#', active: true },
+    { name: t('nav.categories'), href: '#categories' },
+    { name: t('nav.popular'), href: '#trending' },
   ];
 
   const futureFeatures = [
-    { name: 'Bookmarks', icon: Bookmark, badge: 'Soon' },
-    { name: 'History', icon: History, badge: 'Soon' },
-    { name: 'Compare', icon: GitCompare, badge: 'Soon' },
+    { name: t('nav.bookmarks'), icon: Bookmark, badge: t('nav.soon') },
+    { name: t('nav.history'), icon: History, badge: t('nav.soon') },
+    { name: t('nav.compare'), icon: GitCompare, badge: t('nav.soon') },
   ];
 
   return (
     <nav className="sticky top-0 z-50 glass-strong border-b border-fg/10">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-a1 to-a2 flex items-center justify-center">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
-            <div>
-              <h1 className="text-xl font-bold gradient-text">AI Tool Finder</h1>
-              <p className="text-xs text-fg/45 hidden sm:block">Discover the best AI tools</p>
+            <div className="hidden min-[400px]:block">
+              <h1 className="text-lg sm:text-xl font-bold gradient-text whitespace-nowrap">AI Tool Finder</h1>
+              <p className="text-xs text-fg/45 hidden sm:block">{t('nav.tagline')}</p>
             </div>
           </div>
 
@@ -73,19 +76,20 @@ export default function Navigation() {
               </button>
             ))}
             
+            <LanguageSwitcher />
             <PalettePicker />
             <ThemeToggle />
             <div className="h-6 w-px bg-fg/10 mx-2" />
             
             <button className="px-4 py-2 rounded-lg bg-fg/5 hover:bg-fg/10 transition-colors text-sm font-medium text-fg/80 hover:text-fg flex items-center gap-2">
               <User className="w-4 h-4" />
-              Sign In
+              {t('nav.signIn')}
             </button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center gap-1">
-          <PalettePicker />
+          <div className="lg:hidden flex items-center gap-0.5 sm:gap-1">
+          <LanguageSwitcher />
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -119,9 +123,13 @@ export default function Navigation() {
                 {item.name}
               </a>
             ))}
+            <div className="pt-3 border-t border-fg/10 flex items-center justify-between">
+              <span className="text-sm text-fg/60">{t('palette.label')}</span>
+              <PalettePicker />
+            </div>
             <div className="pt-3 border-t border-fg/10">
               <button className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-a1 to-a2 text-white text-sm font-medium">
-                Sign In
+                {t('nav.signIn')}
               </button>
             </div>
           </div>

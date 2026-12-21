@@ -10,12 +10,15 @@ import Footer from '@/components/Footer';
 import { aiTools } from '@/data/tools';
 import { getRecommendedTools, filterTools, getTrendingTools } from '@/lib/utils';
 import { FilterState, CategoryType, AITool } from '@/types';
+import { useI18n } from '@/lib/i18n';
+import { Bookmark, Clock, Scale, Bell } from 'lucide-react';
 
 /**
  * Home Page - Main application page
  * Combines all components and manages state
  */
 export default function Home() {
+  const { t } = useI18n();
   // State management
   const [searchQuery, setSearchQuery] = useState('');
   const [filters, setFilters] = useState<FilterState>({
@@ -134,8 +137,8 @@ export default function Home() {
       <div id="trending">
         <Recommendations
           tools={getTrendingTools(aiTools, 6)}
-          title="🔥 Trending This Week"
-          subtitle="Most popular AI tools right now"
+          title={t('page.popularNow')}
+          subtitle={t('page.popularNowSub')}
           showTrending={true}
         />
       </div>
@@ -145,42 +148,30 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-fg mb-4">
-              Coming <span className="gradient-text">Soon</span>
+              {t('soon.title1')} <span className="gradient-text">{t('soon.accent')}</span>
             </h2>
             <p className="text-lg text-fg/60">
-              We're working on exciting new features
+              {t('soon.sub')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              {
-                icon: '🔖',
-                title: 'Bookmarks',
-                description: 'Save your favorite tools for quick access',
-              },
-              {
-                icon: '🕒',
-                title: 'History',
-                description: 'Track tools you\'ve recently viewed',
-              },
-              {
-                icon: '⚖️',
-                title: 'Comparison',
-                description: 'Compare features and pricing side-by-side',
-              },
-              {
-                icon: '🔔',
-                title: 'Alerts',
-                description: 'Get notified when new tools are added',
-              },
+              { icon: Bookmark, title: t('soon.bookmarks'), description: t('soon.bookmarksDesc') },
+              { icon: Clock, title: t('soon.history'), description: t('soon.historyDesc') },
+              { icon: Scale, title: t('soon.compare'), description: t('soon.compareDesc') },
+              { icon: Bell, title: t('soon.alerts'), description: t('soon.alertsDesc') },
             ].map((feature, index) => (
               <div
                 key={index}
                 className="glass rounded-2xl p-6 text-center animate-scale-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <div className="mb-4 flex justify-center">
+                  <span className="icon-chip w-14 h-14" aria-hidden="true">
+                    <feature.icon className="w-7 h-7" strokeWidth={1.6} />
+                  </span>
+                </div>
                 <h3 className="text-lg font-semibold text-fg mb-2">
                   {feature.title}
                 </h3>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useI18n } from '@/lib/i18n';
 
 const PALETTES = [
   { id: 'aurora', label: 'Aurora', from: '#06b6d4', to: '#10b981' },
@@ -15,6 +16,7 @@ type PaletteId = (typeof PALETTES)[number]['id'];
  * applied before first paint by the inline script in app/layout.tsx.
  */
 export default function PalettePicker() {
+  const { t } = useI18n();
   const [palette, setPalette] = useState<PaletteId>('aurora');
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function PalettePicker() {
   };
 
   return (
-    <div className="flex items-center gap-1.5 px-2" role="group" aria-label="Color palette">
+    <div className="flex items-center gap-1.5 px-2" role="group" aria-label={t('palette.label')}>
       {PALETTES.map((p) => (
         <button
           key={p.id}

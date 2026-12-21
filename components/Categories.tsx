@@ -3,7 +3,7 @@
 import { categories } from '@/data/tools';
 import { CategoryType } from '@/types';
 import CategoryIcon from './CategoryIcon';
-import { localize } from '@/lib/localize';
+import { useI18n } from '@/lib/i18n';
 import { ArrowRight } from 'lucide-react';
 
 interface CategoriesProps {
@@ -14,16 +14,18 @@ interface CategoriesProps {
  * Categories Component - Interactive grid of category cards
  */
 export default function Categories({ onCategoryClick }: CategoriesProps) {
+  const { t, tr } = useI18n();
+
   return (
     <section className="py-20 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-fg mb-4">
-            Explore by <span className="gradient-text">Category</span>
+            {t('cats.title1')} <span className="gradient-text">{t('cats.accent')}</span>
           </h2>
           <p className="text-lg text-fg/60 max-w-2xl mx-auto">
-            Browse AI tools organized by use case to find exactly what you need
+            {t('cats.sub')}
           </p>
         </div>
 
@@ -49,11 +51,11 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
                 {/* Category info */}
                 <div className="mb-4">
                   <h3 className="text-xl font-semibold text-fg mb-2 flex items-center justify-between">
-                    {category.name}
+                    {t(`category.${category.name}`)}
                     <ArrowRight className="w-5 h-5 text-fg/60 group-hover:text-a1 group-hover:translate-x-1 transition-all" />
                   </h3>
                   <p className="text-sm text-fg/60">
-                    {localize(category.description, 'en')}
+                    {tr(category.description)}
                   </p>
                 </div>
 
@@ -61,7 +63,7 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
                 <div className="flex items-center gap-2">
                   <div className={`h-1 flex-1 rounded-full bg-gradient-to-r ${category.gradient} opacity-30`} />
                   <span className="text-xs text-fg/45 font-medium">
-                    {category.toolCount} tools
+                    {category.toolCount === 1 ? t('cats.countOne') : t('cats.countMany', { n: category.toolCount })}
                   </span>
                 </div>
               </div>

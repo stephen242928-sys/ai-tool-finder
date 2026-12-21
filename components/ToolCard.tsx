@@ -3,7 +3,7 @@
 import { AITool } from '@/types';
 import { useState } from 'react';
 import { ExternalLink, TrendingUp } from 'lucide-react';
-import { localize } from '@/lib/localize';
+import { useI18n } from '@/lib/i18n';
 
 interface ToolCardProps {
   tool: AITool;
@@ -14,6 +14,7 @@ interface ToolCardProps {
  * Features: Logo, name, description, rating, pricing, tags
  */
 export default function ToolCard({ tool }: ToolCardProps) {
+  const { t, tr } = useI18n();
   const [logoFailed, setLogoFailed] = useState(false);
 
   return (
@@ -25,7 +26,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
       {tool.trending && (
         <div className="absolute top-4 right-4 flex items-center gap-1 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs px-2 py-1 rounded-full">
           <TrendingUp className="w-3 h-3" />
-          Popular
+          {t('card.popular')}
         </div>
       )}
       
@@ -52,14 +53,14 @@ export default function ToolCard({ tool }: ToolCardProps) {
               <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
                 {tool.name}
               </h3>
-              <p className="text-xs text-fg/60">{tool.category}</p>
+              <p className="text-xs text-fg/60">{t(`category.${tool.category}`)}</p>
             </div>
           </div>
         </div>
         
         {/* Description */}
         <p className="text-sm text-fg/80 mb-4 line-clamp-2">
-          {localize(tool.description, 'en')}
+          {tr(tool.description)}
         </p>
         
         {/* Pricing */}
@@ -72,7 +73,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
                 ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                 : 'bg-purple-500/20 text-purple-400 border border-purple-500/30'
             }`}>
-              {tool.pricing}
+              {t(`pricing.${tool.pricing}`)}
             </span>
           </div>
         </div>
@@ -84,7 +85,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
           rel="noopener noreferrer"
           className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-a1 to-a2 text-white py-2.5 rounded-xl font-medium hover:from-a1/90 hover:to-a2/90 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-a1/30"
         >
-          Visit Tool
+          {t('card.visit')}
           <ExternalLink className="w-4 h-4" />
         </a>
       </div>

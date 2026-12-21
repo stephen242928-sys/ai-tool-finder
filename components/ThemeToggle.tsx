@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 type Theme = 'light' | 'dark';
 
@@ -10,6 +11,7 @@ type Theme = 'light' | 'dark';
  * script in app/layout.tsx (saved choice, otherwise the system preference).
  */
 export default function ThemeToggle() {
+  const { t } = useI18n();
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ export default function ThemeToggle() {
     setTheme(next);
   };
 
-  const label = theme === 'light' ? 'Dark theme' : 'Light theme';
+  const label = theme === 'light' ? t('theme.dark') : t('theme.light');
 
   return (
     <button

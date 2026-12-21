@@ -1,5 +1,19 @@
 import { AITool, FilterState } from '@/types';
 import { allLanguages } from '@/lib/localize';
+import { dictionaries } from '@/lib/dictionaries';
+
+/** Common words that should not influence the search (en / uz / ru) */
+const STOP_WORDS = new Set([
+  'and', 'for', 'the', 'with', 'your', 'from', 'into', 'that', 'this', 'make',
+  'uchun', 'bilan', 'yoki', 'qilish', 'bo\'yicha',
+  'для', 'при', 'что', 'как', 'или', 'над',
+]);
+
+/** Category name in all three languages, so "yozish" or "код" find the right category */
+function categoryLabels(category: string): string {
+  const key = `category.${category}` as keyof typeof dictionaries.en;
+  return [dictionaries.en[key], dictionaries.uz[key], dictionaries.ru[key]].join(' ').toLowerCase();
+}
 
 /**
  * Recommendation engine - matches user query with relevant AI tools
@@ -15,16 +29,23 @@ export function getRecommendedTools(
     return allTools.filter(tool => tool.trending).slice(0, limit);
   }
 
-  const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 2);
+  // Cut long words to their first 4 letters so that word endings
+  // (e.g. "videos"/"video", "изображения"/"изображений", "matnni"/"matn") still match.
+  const searchTerms = query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(term => term.length > 2 && !STOP_WORDS.has(term))
+    .map(term => (term.length >= 5 ? term.slice(0, 4) : term));
   
   // Score each tool based on relevance
   const scoredTools = allTools.map(tool => {
     let score = 0;
     const description = allLanguages(tool.description).toLowerCase();
+    const categoryText = categoryLabels(tool.category);
     const searchableText = [
       tool.name,
       description,
-      tool.category,
+      categoryText,
       ...tool.tags,
     ].join(' ').toLowerCase();
 
@@ -39,7 +60,7 @@ export function getRecommendedTools(
         score += 7;
       }
       
-      if (tool.category.toLowerCase().includes(term)) {
+      if (categoryText.includes(term)) {
         score += 5;
       }
       
@@ -88,21 +109,7 @@ export function filterTools(tools: AITool[], filters: FilterState): AITool[] {
       return false;
     }
 
-    // Search query filter
-    if (filters.searchQuery) {
-      const searchText = [
-        tool.name,
-        allLanguages(tool.description),
-        tool.category,
-        ...tool.tags,
-      ].join(' ').toLowerCase();
-      
-      const query = filters.searchQuery.toLowerCase();
-      if (!searchText.includes(query)) {
-        return false;
-      }
-    }
-
+    // Text search is handled by getRecommendedTools (it scores each word separately)
     return true;
   });
 }
@@ -122,27 +129,4 @@ export function getToolsByCategory(
  */
 export function getTrendingTools(tools: AITool[], limit: number = 6): AITool[] {
   return tools.filter(tool => tool.trending).slice(0, limit);
-}
-
-/**
- * Search suggestions based on common queries
- */
-export const searchSuggestions = [
-  'I want to create YouTube videos',
-  'Help me write blog posts',
-  'Generate images for social media',
-  'Build a website faster',
-  'Automate email marketing',
-  'Create presentation slides',
-  'Edit photos professionally',
-  'Write better code',
-  'Design a logo for my business',
-  'Manage my tasks efficiently',
-];
-
-/**
- * Get random search suggestion
- */
-export function getRandomSuggestion(): string {
-  return searchSuggestions[Math.floor(Math.random() * searchSuggestions.length)];
 }

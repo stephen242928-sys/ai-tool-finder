@@ -2,6 +2,7 @@
 
 import { FilterState, CategoryType, PricingType } from '@/types';
 import { Filter, X } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 interface FiltersProps {
   filters: FilterState;
@@ -29,6 +30,7 @@ const pricingOptions: (PricingType | 'All')[] = [
  * Filters Component - Filter tools by category, pricing, rating, trending
  */
 export default function Filters({ filters, onFilterChange, totalResults }: FiltersProps) {
+  const { t } = useI18n();
   const handleCategoryChange = (category: CategoryType | 'All') => {
     onFilterChange({ ...filters, category });
   };
@@ -61,9 +63,9 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
           <Filter className="w-5 h-5 text-a1" />
-          <h3 className="text-lg font-semibold text-fg">Filters</h3>
+          <h3 className="text-lg font-semibold text-fg">{t('filters.title')}</h3>
           <span className="text-sm text-fg/60">
-            ({totalResults} {totalResults === 1 ? 'result' : 'results'})
+            ({totalResults === 1 ? t('filters.countOne') : t('filters.countMany', { n: totalResults })})
           </span>
         </div>
         
@@ -73,7 +75,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
             className="flex items-center gap-2 text-sm text-fg/60 hover:text-fg transition-colors"
           >
             <X className="w-4 h-4" />
-            Reset
+            {t('filters.reset')}
           </button>
         )}
       </div>
@@ -83,7 +85,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
         {/* Category Filter */}
         <div>
           <label className="block text-sm font-medium text-fg/80 mb-2">
-            Category
+            {t('filters.category')}
           </label>
           <select
             value={filters.category}
@@ -92,7 +94,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           >
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category}
+                {category === 'All' ? t('filters.all') : t(`category.${category}`)}
               </option>
             ))}
           </select>
@@ -101,7 +103,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
         {/* Pricing Filter */}
         <div>
           <label className="block text-sm font-medium text-fg/80 mb-2">
-            Pricing
+            {t('filters.pricing')}
           </label>
           <select
             value={filters.pricing}
@@ -110,7 +112,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           >
             {pricingOptions.map((pricing) => (
               <option key={pricing} value={pricing}>
-                {pricing}
+                {pricing === 'All' ? t('filters.all') : t(`pricing.${pricing}`)}
               </option>
             ))}
           </select>
@@ -119,7 +121,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
         {/* Trending Toggle */}
         <div>
           <label className="block text-sm font-medium text-fg/80 mb-2">
-            Show Only
+            {t('filters.showOnly')}
           </label>
           <button
             onClick={handleTrendingToggle}
@@ -129,7 +131,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
                 : 'bg-fg/5 border border-fg/10 text-fg/80 hover:bg-fg/5'
             }`}
           >
-            {filters.showTrending ? '🔥 Popular Only' : 'All Tools'}
+            {filters.showTrending ? t('filters.popularOnly') : t('filters.allTools')}
           </button>
         </div>
       </div>

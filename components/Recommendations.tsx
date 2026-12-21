@@ -3,6 +3,7 @@
 import { AITool } from '@/types';
 import ToolCard from './ToolCard';
 import { Sparkles, TrendingUp } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 interface RecommendationsProps {
   tools: AITool[];
@@ -15,29 +16,32 @@ interface RecommendationsProps {
 /**
  * Recommendations Section - Display recommended or filtered tools
  */
-export default function Recommendations({ 
-  tools, 
-  query, 
+export default function Recommendations({
+  tools,
+  query,
   title,
   subtitle,
-  showTrending = false 
+  showTrending = false,
 }: RecommendationsProps) {
-  // Determine section title and subtitle based on context
-  const sectionTitle = title || (
-    query 
-      ? `Results for "${query}"` 
-      : showTrending 
-      ? 'Trending AI Tools'
-      : 'Recommended AI Tools for You'
-  );
+  const { t } = useI18n();
 
-  const sectionSubtitle = subtitle || (
-    query
-      ? `Found ${tools.length} tool${tools.length === 1 ? '' : 's'} matching your search`
+  const sectionTitle =
+    title ||
+    (query
+      ? t('recs.resultsFor', { q: query })
       : showTrending
-      ? 'Most popular tools right now'
-      : 'Hand-picked tools based on your interests'
-  );
+      ? t('recs.popular')
+      : t('recs.recommended'));
+
+  const sectionSubtitle =
+    subtitle ||
+    (query
+      ? tools.length === 1
+        ? t('recs.foundOne')
+        : t('recs.foundMany', { n: tools.length })
+      : showTrending
+      ? t('recs.popularSub')
+      : t('recs.recommendedSub'));
 
   if (tools.length === 0) {
     return (
@@ -45,12 +49,8 @@ export default function Recommendations({
         <div className="max-w-7xl mx-auto">
           <div className="glass rounded-2xl p-12 text-center">
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-semibold text-fg mb-2">
-              No tools found
-            </h3>
-            <p className="text-fg/60">
-              Try adjusting your filters or search query
-            </p>
+            <h3 className="text-2xl font-semibold text-fg mb-2">{t('recs.none')}</h3>
+            <p className="text-fg/60">{t('recs.noneHint')}</p>
           </div>
         </div>
       </section>
@@ -68,13 +68,9 @@ export default function Recommendations({
             ) : (
               <Sparkles className="w-6 h-6 text-a1" />
             )}
-            <h2 className="text-3xl md:text-4xl font-bold text-fg">
-              {sectionTitle}
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-fg">{sectionTitle}</h2>
           </div>
-          <p className="text-fg/60">
-            {sectionSubtitle}
-          </p>
+          <p className="text-fg/60">{sectionSubtitle}</p>
         </div>
 
         {/* Tools Grid */}
@@ -83,23 +79,12 @@ export default function Recommendations({
             <div
               key={tool.id}
               className="animate-scale-in"
-              style={{
-                animationDelay: `${index * 0.05}s`,
-              }}
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
               <ToolCard tool={tool} />
             </div>
           ))}
         </div>
-
-        {/* Load more hint (structure for future pagination) */}
-        {tools.length >= 6 && (
-          <div className="mt-12 text-center">
-            <button className="glass px-8 py-3 rounded-xl text-fg/80 hover:text-fg hover:bg-fg/5 transition-all duration-300">
-              Load More Tools
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );
