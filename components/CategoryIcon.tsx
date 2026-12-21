@@ -8,6 +8,7 @@ import {
   Briefcase,
   GraduationCap,
   Mic,
+  FlaskConical,
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ const ICONS: Record<string, LucideIcon> = {
   Business: Briefcase,
   Education: GraduationCap,
   Audio: Mic,
+  Research: FlaskConical,
 };
 
 /**

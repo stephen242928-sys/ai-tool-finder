@@ -1,7 +1,9 @@
 'use client';
 
 import { AITool } from '@/types';
-import { Star, ExternalLink, TrendingUp, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, TrendingUp } from 'lucide-react';
+import { localize } from '@/lib/localize';
 
 interface ToolCardProps {
   tool: AITool;
@@ -12,6 +14,8 @@ interface ToolCardProps {
  * Features: Logo, name, description, rating, pricing, tags
  */
 export default function ToolCard({ tool }: ToolCardProps) {
+  const [logoFailed, setLogoFailed] = useState(false);
+
   return (
     <div className="glass rounded-2xl p-6 card-hover group relative overflow-hidden">
       {/* Background gradient effect */}
@@ -21,15 +25,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
       {tool.trending && (
         <div className="absolute top-4 right-4 flex items-center gap-1 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs px-2 py-1 rounded-full">
           <TrendingUp className="w-3 h-3" />
-          Trending
-        </div>
-      )}
-      
-      {/* New badge */}
-      {tool.new && (
-        <div className="absolute top-4 right-4 flex items-center gap-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full">
-          <Sparkles className="w-3 h-3" />
-          New
+          Popular
         </div>
       )}
       
@@ -37,17 +33,24 @@ export default function ToolCard({ tool }: ToolCardProps) {
         {/* Logo and header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-a1/20 to-a2/20 flex items-center justify-center text-2xl border border-fg/10">
-              {tool.logo}
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-a1/20 to-a2/20 flex items-center justify-center text-lg font-semibold text-a1 border border-fg/10 overflow-hidden">
+              {logoFailed ? (
+                tool.name.charAt(0)
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`https://www.google.com/s2/favicons?domain=${tool.logo}&sz=64`}
+                  alt=""
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  onError={() => setLogoFailed(true)}
+                />
+              )}
             </div>
             <div>
               <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
                 {tool.name}
-                {tool.verified && (
-                  <span className="text-a1" title="Verified">
-                    ✓
-                  </span>
-                )}
               </h3>
               <p className="text-xs text-fg/60">{tool.category}</p>
             </div>
@@ -56,35 +59,11 @@ export default function ToolCard({ tool }: ToolCardProps) {
         
         {/* Description */}
         <p className="text-sm text-fg/80 mb-4 line-clamp-2">
-          {tool.description}
+          {localize(tool.description, 'en')}
         </p>
         
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {tool.tags.slice(0, 3).map((tag, index) => (
-            <span
-              key={index}
-              className="text-xs px-2 py-1 rounded-full bg-fg/5 text-fg/60 border border-fg/10"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        
-        {/* Rating and pricing */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-              <span className="text-sm font-semibold text-fg">
-                {tool.rating.toFixed(1)}
-              </span>
-            </div>
-            <span className="text-xs text-fg/60">
-              ({tool.reviewCount.toLocaleString()})
-            </span>
-          </div>
-          
+        {/* Pricing */}
+        <div className="flex items-center justify-end mb-4">
           <div>
             <span className={`text-xs px-3 py-1 rounded-full font-medium ${
               tool.pricing === 'Free' 

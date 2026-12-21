@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Search, Mic, Sparkles } from 'lucide-react';
+import { aiTools } from '@/data/tools';
 import { getRandomSuggestion, searchSuggestions } from '@/lib/utils';
 
 interface HeroProps {
@@ -53,7 +54,7 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6 animate-slide-down">
           <Sparkles className="w-4 h-4 text-a1" />
-          <span className="text-sm text-fg/80">Discover 25+ AI Tools & Growing</span>
+          <span className="text-sm text-fg/80">Discover {aiTools.length} AI tools and counting</span>
         </div>
 
         {/* Main heading */}

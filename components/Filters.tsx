@@ -15,22 +15,14 @@ const categories: (CategoryType | 'All')[] = [
   'Image Generation',
   'Video Creation',
   'Coding',
-  'Marketing',
-  'Productivity',
-  'Business',
-  'Education',
   'Audio',
-  'Design',
-  'Data Analysis',
-  'Customer Support',
+  'Research',
 ];
 
 const pricingOptions: (PricingType | 'All')[] = [
   'All',
-  'Free',
   'Freemium',
   'Paid',
-  'Free Trial',
 ];
 
 /**
@@ -45,10 +37,6 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
     onFilterChange({ ...filters, pricing });
   };
 
-  const handleRatingChange = (minRating: number) => {
-    onFilterChange({ ...filters, minRating });
-  };
-
   const handleTrendingToggle = () => {
     onFilterChange({ ...filters, showTrending: !filters.showTrending });
   };
@@ -57,7 +45,6 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
     onFilterChange({
       category: 'All',
       pricing: 'All',
-      minRating: 0,
       showTrending: false,
       searchQuery: '',
     });
@@ -66,7 +53,6 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
   const hasActiveFilters = 
     filters.category !== 'All' || 
     filters.pricing !== 'All' || 
-    filters.minRating > 0 || 
     filters.showTrending;
 
   return (
@@ -93,7 +79,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
       </div>
 
       {/* Filter Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Category Filter */}
         <div>
           <label className="block text-sm font-medium text-fg/80 mb-2">
@@ -102,7 +88,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           <select
             value={filters.category}
             onChange={(e) => handleCategoryChange(e.target.value as CategoryType | 'All')}
-            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
+            className="w-full bg-fg/5 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
           >
             {categories.map((category) => (
               <option key={category} value={category}>
@@ -120,30 +106,13 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           <select
             value={filters.pricing}
             onChange={(e) => handlePricingChange(e.target.value as PricingType | 'All')}
-            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
+            className="w-full bg-fg/5 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
           >
             {pricingOptions.map((pricing) => (
               <option key={pricing} value={pricing}>
                 {pricing}
               </option>
             ))}
-          </select>
-        </div>
-
-        {/* Rating Filter */}
-        <div>
-          <label className="block text-sm font-medium text-fg/80 mb-2">
-            Minimum Rating
-          </label>
-          <select
-            value={filters.minRating}
-            onChange={(e) => handleRatingChange(Number(e.target.value))}
-            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
-          >
-            <option value={0}>All Ratings</option>
-            <option value={3}>3+ Stars</option>
-            <option value={4}>4+ Stars</option>
-            <option value={4.5}>4.5+ Stars</option>
           </select>
         </div>
 
@@ -157,10 +126,10 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
             className={`w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
               filters.showTrending
                 ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg shadow-orange-500/30'
-                : 'bg-dark-100 border border-fg/10 text-fg/80 hover:bg-fg/5'
+                : 'bg-fg/5 border border-fg/10 text-fg/80 hover:bg-fg/5'
             }`}
           >
-            {filters.showTrending ? '🔥 Trending Only' : 'All Tools'}
+            {filters.showTrending ? '🔥 Popular Only' : 'All Tools'}
           </button>
         </div>
       </div>

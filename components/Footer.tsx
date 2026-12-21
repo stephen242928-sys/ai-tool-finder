@@ -102,7 +102,7 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 md:w-64 px-4 py-2 rounded-lg bg-dark-100 border border-fg/10 text-fg text-sm focus:border-a1 transition-colors"
+                className="flex-1 md:w-64 px-4 py-2 rounded-lg bg-fg/5 border border-fg/10 text-fg text-sm focus:border-a1 transition-colors"
               />
               <button className="px-6 py-2 bg-gradient-to-r from-a1 to-a2 text-white rounded-lg font-medium hover:from-a1/90 hover:to-a2/90 transition-all whitespace-nowrap">
                 Subscribe

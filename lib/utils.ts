@@ -1,4 +1,5 @@
 import { AITool, FilterState } from '@/types';
+import { allLanguages } from '@/lib/localize';
 
 /**
  * Recommendation engine - matches user query with relevant AI tools
@@ -11,10 +12,7 @@ export function getRecommendedTools(
 ): AITool[] {
   if (!query || query.trim() === '') {
     // Return trending tools when no query
-    return allTools
-      .filter(tool => tool.trending)
-      .sort((a, b) => b.rating - a.rating)
-      .slice(0, limit);
+    return allTools.filter(tool => tool.trending).slice(0, limit);
   }
 
   const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 2);
@@ -22,12 +20,12 @@ export function getRecommendedTools(
   // Score each tool based on relevance
   const scoredTools = allTools.map(tool => {
     let score = 0;
+    const description = allLanguages(tool.description).toLowerCase();
     const searchableText = [
       tool.name,
-      tool.description,
+      description,
       tool.category,
       ...tool.tags,
-      tool.longDescription || '',
     ].join(' ').toLowerCase();
 
     searchTerms.forEach(term => {
@@ -46,7 +44,7 @@ export function getRecommendedTools(
       }
       
       // Description matches
-      if (tool.description.toLowerCase().includes(term)) {
+      if (description.includes(term)) {
         score += 3;
       }
       
@@ -56,12 +54,8 @@ export function getRecommendedTools(
       }
     });
 
-    // Boost for verified and trending tools
-    if (tool.verified) score += 2;
-    if (tool.trending) score += 1;
-    
-    // Boost by rating
-    score += tool.rating * 0.5;
+    // Small boost for popular tools, only when something already matched
+    if (score > 0 && tool.trending) score += 1;
 
     return { tool, score };
   });
@@ -89,11 +83,6 @@ export function filterTools(tools: AITool[], filters: FilterState): AITool[] {
       return false;
     }
 
-    // Rating filter
-    if (tool.rating < filters.minRating) {
-      return false;
-    }
-
     // Trending filter
     if (filters.showTrending && !tool.trending) {
       return false;
@@ -103,7 +92,7 @@ export function filterTools(tools: AITool[], filters: FilterState): AITool[] {
     if (filters.searchQuery) {
       const searchText = [
         tool.name,
-        tool.description,
+        allLanguages(tool.description),
         tool.category,
         ...tool.tags,
       ].join(' ').toLowerCase();
@@ -125,29 +114,14 @@ export function getToolsByCategory(
   tools: AITool[],
   category: string
 ): AITool[] {
-  return tools
-    .filter(tool => tool.category === category)
-    .sort((a, b) => b.rating - a.rating);
+  return tools.filter(tool => tool.category === category);
 }
 
 /**
  * Get trending tools
  */
 export function getTrendingTools(tools: AITool[], limit: number = 6): AITool[] {
-  return tools
-    .filter(tool => tool.trending)
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, limit);
-}
-
-/**
- * Get new tools
- */
-export function getNewTools(tools: AITool[], limit: number = 6): AITool[] {
-  return tools
-    .filter(tool => tool.new)
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, limit);
+  return tools.filter(tool => tool.trending).slice(0, limit);
 }
 
 /**

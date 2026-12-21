@@ -2,53 +2,41 @@
  * Core type definitions for AI Tool Finder
  */
 
-export type PricingType = 'Free' | 'Paid' | 'Freemium' | 'Free Trial';
+import { Localized } from '@/lib/localize';
 
-export type CategoryType = 
+export type PricingType = 'Free' | 'Paid' | 'Freemium';
+
+export type CategoryType =
   | 'Writing'
   | 'Image Generation'
   | 'Video Creation'
   | 'Coding'
-  | 'Marketing'
-  | 'Productivity'
-  | 'Business'
-  | 'Education'
   | 'Audio'
-  | 'Design'
-  | 'Data Analysis'
-  | 'Customer Support';
+  | 'Research';
 
 export interface AITool {
   id: string;
   name: string;
-  description: string;
-  longDescription?: string;
+  description: Localized;
+  /** Domain of the tool's website, used to load its favicon */
   logo: string;
   category: CategoryType;
   pricing: PricingType;
-  priceDetails?: string;
-  rating: number;
-  reviewCount: number;
   url: string;
   tags: string[];
-  features?: string[];
   trending?: boolean;
-  new?: boolean;
-  verified?: boolean;
 }
 
 export interface FilterState {
   category: CategoryType | 'All';
   pricing: PricingType | 'All';
-  minRating: number;
   showTrending: boolean;
   searchQuery: string;
 }
 
 export interface CategoryCard {
   name: CategoryType;
-  icon: string;
-  description: string;
+  description: Localized;
   toolCount: number;
   gradient: string;
 }

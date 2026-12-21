@@ -31,7 +31,7 @@ export default function Navigation() {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-a1 to-a2 flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-fg" />
+              <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
               <h1 className="text-xl font-bold gradient-text">AI Tool Finder</h1>

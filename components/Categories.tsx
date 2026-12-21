@@ -3,6 +3,7 @@
 import { categories } from '@/data/tools';
 import { CategoryType } from '@/types';
 import CategoryIcon from './CategoryIcon';
+import { localize } from '@/lib/localize';
 import { ArrowRight } from 'lucide-react';
 
 interface CategoriesProps {
@@ -52,7 +53,7 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
                     <ArrowRight className="w-5 h-5 text-fg/60 group-hover:text-a1 group-hover:translate-x-1 transition-all" />
                   </h3>
                   <p className="text-sm text-fg/60">
-                    {category.description}
+                    {localize(category.description, 'en')}
                   </p>
                 </div>
 

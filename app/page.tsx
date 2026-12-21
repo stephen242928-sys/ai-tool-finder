@@ -21,7 +21,6 @@ export default function Home() {
   const [filters, setFilters] = useState<FilterState>({
     category: 'All',
     pricing: 'All',
-    minRating: 0,
     showTrending: false,
     searchQuery: '',
   });
@@ -39,7 +38,6 @@ export default function Home() {
     } else if (
       filters.category !== 'All' ||
       filters.pricing !== 'All' ||
-      filters.minRating > 0 ||
       filters.showTrending
     ) {
       // Show filtered results
