@@ -74,7 +74,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <Filter className="w-5 h-5 text-cyan-400" />
+          <Filter className="w-5 h-5 text-a1" />
           <h3 className="text-lg font-semibold text-fg">Filters</h3>
           <span className="text-sm text-fg/60">
             ({totalResults} {totalResults === 1 ? 'result' : 'results'})
@@ -102,7 +102,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           <select
             value={filters.category}
             onChange={(e) => handleCategoryChange(e.target.value as CategoryType | 'All')}
-            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-cyan-500 transition-colors"
+            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
           >
             {categories.map((category) => (
               <option key={category} value={category}>
@@ -120,7 +120,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           <select
             value={filters.pricing}
             onChange={(e) => handlePricingChange(e.target.value as PricingType | 'All')}
-            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-cyan-500 transition-colors"
+            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
           >
             {pricingOptions.map((pricing) => (
               <option key={pricing} value={pricing}>
@@ -138,7 +138,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
           <select
             value={filters.minRating}
             onChange={(e) => handleRatingChange(Number(e.target.value))}
-            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-cyan-500 transition-colors"
+            className="w-full bg-dark-100 border border-fg/10 rounded-xl px-4 py-2.5 text-fg text-sm focus:border-a1 transition-colors"
           >
             <option value={0}>All Ratings</option>
             <option value={3}>3+ Stars</option>

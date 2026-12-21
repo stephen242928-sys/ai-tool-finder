@@ -15,7 +15,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
   return (
     <div className="glass rounded-2xl p-6 card-hover group relative overflow-hidden">
       {/* Background gradient effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-cyan-500/5 to-emerald-500/5" />
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-a1/5 to-a2/5" />
       
       {/* Trending badge */}
       {tool.trending && (
@@ -37,14 +37,14 @@ export default function ToolCard({ tool }: ToolCardProps) {
         {/* Logo and header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 flex items-center justify-center text-2xl border border-fg/10">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-a1/20 to-a2/20 flex items-center justify-center text-2xl border border-fg/10">
               {tool.logo}
             </div>
             <div>
               <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
                 {tool.name}
                 {tool.verified && (
-                  <span className="text-cyan-400" title="Verified">
+                  <span className="text-a1" title="Verified">
                     ✓
                   </span>
                 )}
@@ -103,7 +103,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
           href={tool.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white py-2.5 rounded-xl font-medium hover:from-cyan-600 hover:to-emerald-600 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-cyan-500/30"
+          className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-a1 to-a2 text-white py-2.5 rounded-xl font-medium hover:from-a1/90 hover:to-a2/90 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-a1/30"
         >
           Visit Tool
           <ExternalLink className="w-4 h-4" />

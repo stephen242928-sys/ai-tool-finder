@@ -16,8 +16,8 @@ export default function Header() {
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-accent-cyan to-accent-purple blur-lg opacity-50" />
-              <div className="relative p-2 bg-gradient-to-r from-accent-cyan to-accent-purple rounded-xl">
+              <div className="absolute inset-0 bg-gradient-to-r from-a1 to-accent-purple blur-lg opacity-50" />
+              <div className="relative p-2 bg-gradient-to-r from-a1 to-accent-purple rounded-xl">
                 <Zap className="w-6 h-6 text-fg" />
               </div>
             </div>
@@ -33,19 +33,19 @@ export default function Header() {
           <div className="hidden md:flex items-center gap-6">
             <a
               href="#tools"
-              className="text-sm font-semibold text-fg/60 hover:text-accent-cyan transition-colors"
+              className="text-sm font-semibold text-fg/60 hover:text-a1 transition-colors"
             >
               Tools
             </a>
             <a
               href="#categories"
-              className="text-sm font-semibold text-fg/60 hover:text-accent-cyan transition-colors"
+              className="text-sm font-semibold text-fg/60 hover:text-a1 transition-colors"
             >
               Categories
             </a>
             <a
               href="#about"
-              className="text-sm font-semibold text-fg/60 hover:text-accent-cyan transition-colors"
+              className="text-sm font-semibold text-fg/60 hover:text-a1 transition-colors"
             >
               About
             </a>
@@ -57,19 +57,19 @@ export default function Header() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 glass-light rounded-lg hover:bg-accent-cyan/10 transition-colors"
+              className="p-2 glass-light rounded-lg hover:bg-a1/10 transition-colors"
               title="GitHub"
             >
-              <Github className="w-5 h-5 text-fg/60 hover:text-accent-cyan transition-colors" />
+              <Github className="w-5 h-5 text-fg/60 hover:text-a1 transition-colors" />
             </a>
             <a
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 glass-light rounded-lg hover:bg-accent-cyan/10 transition-colors"
+              className="p-2 glass-light rounded-lg hover:bg-a1/10 transition-colors"
               title="Twitter"
             >
-              <Twitter className="w-5 h-5 text-fg/60 hover:text-accent-cyan transition-colors" />
+              <Twitter className="w-5 h-5 text-fg/60 hover:text-a1 transition-colors" />
             </a>
             <button className="hidden sm:block btn-primary text-sm px-6 py-2 rounded-lg font-display tracking-wide">
               SUBMIT TOOL

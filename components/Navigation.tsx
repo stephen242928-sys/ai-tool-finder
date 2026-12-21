@@ -1,6 +1,7 @@
 'use client';
 
 import ThemeToggle from './ThemeToggle';
+import PalettePicker from './PalettePicker';
 import { useState } from 'react';
 import { Menu, X, Sparkles, Bookmark, History, GitCompare, User } from 'lucide-react';
 
@@ -29,7 +30,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-a1 to-a2 flex items-center justify-center">
               <Sparkles className="w-6 h-6 text-fg" />
             </div>
             <div>
@@ -60,18 +61,19 @@ export default function Navigation() {
             {futureFeatures.map((feature) => (
               <button
                 key={feature.name}
-                className="relative p-2 rounded-lg hover:bg-fg/5 transition-colors text-fg/60 hover:text-fg group"
+                className="relative p-2 rounded-xl hover:bg-fg/5 transition-colors text-fg/60 hover:text-a1 group"
                 title={feature.name}
               >
-                <feature.icon className="w-5 h-5" />
+                <feature.icon className="w-5 h-5" strokeWidth={1.6} />
                 {feature.badge && (
-                  <span className="absolute -top-1 -right-1 text-[10px] px-1.5 py-0.5 bg-cyan-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="absolute -top-1 -right-1 text-[10px] px-1.5 py-0.5 bg-a1 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
                     {feature.badge}
                   </span>
                 )}
               </button>
             ))}
             
+            <PalettePicker />
             <ThemeToggle />
             <div className="h-6 w-px bg-fg/10 mx-2" />
             
@@ -83,6 +85,7 @@ export default function Navigation() {
 
           {/* Mobile menu button */}
           <div className="lg:hidden flex items-center gap-1">
+          <PalettePicker />
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -117,7 +120,7 @@ export default function Navigation() {
               </a>
             ))}
             <div className="pt-3 border-t border-fg/10">
-              <button className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-white text-sm font-medium">
+              <button className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-a1 to-a2 text-white text-sm font-medium">
                 Sign In
               </button>
             </div>

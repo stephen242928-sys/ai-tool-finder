@@ -66,7 +66,7 @@ export default function Recommendations({
             {showTrending ? (
               <TrendingUp className="w-6 h-6 text-orange-400" />
             ) : (
-              <Sparkles className="w-6 h-6 text-cyan-400" />
+              <Sparkles className="w-6 h-6 text-a1" />
             )}
             <h2 className="text-3xl md:text-4xl font-bold text-fg">
               {sectionTitle}

@@ -2,6 +2,7 @@
 
 import { categories } from '@/data/tools';
 import { CategoryType } from '@/types';
+import CategoryIcon from './CategoryIcon';
 import { ArrowRight } from 'lucide-react';
 
 interface CategoriesProps {
@@ -42,15 +43,13 @@ export default function Categories({ onCategoryClick }: CategoriesProps) {
               {/* Content */}
               <div className="relative z-10">
                 {/* Icon */}
-                <div className="text-4xl mb-4 float">
-                  {category.icon}
-                </div>
+                <div className="mb-4 float"><CategoryIcon name={category.name} /></div>
 
                 {/* Category info */}
                 <div className="mb-4">
                   <h3 className="text-xl font-semibold text-fg mb-2 flex items-center justify-between">
                     {category.name}
-                    <ArrowRight className="w-5 h-5 text-fg/60 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
+                    <ArrowRight className="w-5 h-5 text-fg/60 group-hover:text-a1 group-hover:translate-x-1 transition-all" />
                   </h3>
                   <p className="text-sm text-fg/60">
                     {category.description}

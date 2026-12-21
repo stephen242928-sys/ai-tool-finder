@@ -1,5 +1,6 @@
 'use client';
 
+import CategoryIcon from './CategoryIcon';
 import { motion } from 'framer-motion';
 import { Category } from '@/lib/types';
 
@@ -91,7 +92,7 @@ export default function CategoriesGrid({ onCategorySelect }: CategoriesGridProps
               className="group relative overflow-hidden"
             >
               {/* Glow effect */}
-              <div className="absolute -inset-px bg-gradient-to-r from-accent-cyan/30 via-accent-purple/30 to-accent-pink/30 rounded-2xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-500" />
+              <div className="absolute -inset-px bg-gradient-to-r from-a1/30 via-accent-purple/30 to-accent-pink/30 rounded-2xl opacity-0 group-hover:opacity-100 blur transition-opacity duration-500" />
 
               <div className="relative glass rounded-2xl p-6 h-full hover-lift transition-all duration-300 text-left">
                 {/* Icon */}
@@ -100,7 +101,7 @@ export default function CategoriesGrid({ onCategorySelect }: CategoriesGridProps
                 </div>
 
                 {/* Name */}
-                <h3 className="font-display font-bold text-lg mb-2 text-fg group-hover:text-accent-cyan transition-colors">
+                <h3 className="font-display font-bold text-lg mb-2 text-fg group-hover:text-a1 transition-colors">
                   {category.name}
                 </h3>
 
@@ -110,7 +111,7 @@ export default function CategoriesGrid({ onCategorySelect }: CategoriesGridProps
                 </p>
 
                 {/* Arrow indicator */}
-                <div className="mt-4 flex items-center gap-2 text-accent-cyan text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="mt-4 flex items-center gap-2 text-a1 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
                   <span>Explore</span>
                   <svg
                     className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"

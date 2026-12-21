@@ -44,7 +44,7 @@ export default function Footer() {
           {/* Brand section */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-a1 to-a2 flex items-center justify-center">
                 <Sparkles className="w-6 h-6 text-fg" />
               </div>
               <h2 className="text-xl font-bold gradient-text">AI Tool Finder</h2>
@@ -102,9 +102,9 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 md:w-64 px-4 py-2 rounded-lg bg-dark-100 border border-fg/10 text-fg text-sm focus:border-cyan-500 transition-colors"
+                className="flex-1 md:w-64 px-4 py-2 rounded-lg bg-dark-100 border border-fg/10 text-fg text-sm focus:border-a1 transition-colors"
               />
-              <button className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white rounded-lg font-medium hover:from-cyan-600 hover:to-emerald-600 transition-all whitespace-nowrap">
+              <button className="px-6 py-2 bg-gradient-to-r from-a1 to-a2 text-white rounded-lg font-medium hover:from-a1/90 hover:to-a2/90 transition-all whitespace-nowrap">
                 Subscribe
               </button>
             </div>

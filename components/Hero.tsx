@@ -43,16 +43,16 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
     <section className="relative min-h-[70vh] flex items-center justify-center px-4 py-20 overflow-hidden">
       {/* Animated background effects */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-cyan-500/5 to-emerald-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-a1/10 rounded-full blur-3xl animate-pulse-slow" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-a2/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-a1/5 to-a2/5 rounded-full blur-3xl" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6 animate-slide-down">
-          <Sparkles className="w-4 h-4 text-cyan-400" />
+          <Sparkles className="w-4 h-4 text-a1" />
           <span className="text-sm text-fg/80">Discover 25+ AI Tools & Growing</span>
         </div>
 
@@ -103,7 +103,7 @@ export default function Hero({ onSearch, initialQuery = '' }: HeroProps) {
               {/* Search button */}
               <button
                 type="submit"
-                className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white rounded-xl font-medium hover:from-cyan-600 hover:to-emerald-600 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/30"
+                className="px-6 py-3 bg-gradient-to-r from-a1 to-a2 text-white rounded-xl font-medium hover:from-a1/90 hover:to-a2/90 transition-all duration-300 hover:shadow-lg hover:shadow-a1/30"
               >
                 Search
               </button>
