@@ -64,7 +64,7 @@ export default function Recommendations({
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-3">
             {showTrending ? (
-              <TrendingUp className="w-6 h-6 text-orange-400" />
+              <TrendingUp className="w-6 h-6 text-a2" />
             ) : (
               <Sparkles className="w-6 h-6 text-a1" />
             )}

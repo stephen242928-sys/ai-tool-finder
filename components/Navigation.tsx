@@ -1,7 +1,6 @@
 'use client';
 
 import ThemeToggle from './ThemeToggle';
-import PalettePicker from './PalettePicker';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useI18n } from '@/lib/i18n';
 import { useState } from 'react';
@@ -77,7 +76,6 @@ export default function Navigation() {
             ))}
             
             <LanguageSwitcher />
-            <PalettePicker />
             <ThemeToggle />
             <div className="h-6 w-px bg-fg/10 mx-2" />
             
@@ -123,10 +121,6 @@ export default function Navigation() {
                 {item.name}
               </a>
             ))}
-            <div className="pt-3 border-t border-fg/10 flex items-center justify-between">
-              <span className="text-sm text-fg/60">{t('palette.label')}</span>
-              <PalettePicker />
-            </div>
             <div className="pt-3 border-t border-fg/10">
               <button className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-a1 to-a2 text-white text-sm font-medium">
                 {t('nav.signIn')}

@@ -18,6 +18,7 @@ module.exports = {
         'fg': 'rgb(var(--fg) / <alpha-value>)',
         'a1': 'rgb(var(--a1) / <alpha-value>)',
         'a2': 'rgb(var(--a2) / <alpha-value>)',
+        'a3': 'rgb(var(--a3) / <alpha-value>)',
         'accent-cyan': '#00e5ff',
         'accent-purple': '#a855f7',
         'accent-pink': '#ec4899',

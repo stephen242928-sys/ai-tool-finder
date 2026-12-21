@@ -7,6 +7,8 @@ import Filters from '@/components/Filters';
 import Recommendations from '@/components/Recommendations';
 import Categories from '@/components/Categories';
 import Footer from '@/components/Footer';
+import Page from '@/components/Page';
+import PageDots from '@/components/PageDots';
 import { aiTools } from '@/data/tools';
 import { getRecommendedTools, filterTools, getTrendingTools } from '@/lib/utils';
 import { FilterState, CategoryType, AITool } from '@/types';
@@ -100,16 +102,27 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-dark-50">
+    <main className="min-h-screen">
       {/* Navigation */}
       <Navigation />
+      <PageDots
+        pages={[
+          { id: 'top', label: t('nav.explore') },
+          { id: 'results', label: t('page.results') },
+          { id: 'categories', label: t('nav.categories') },
+          { id: 'trending', label: t('nav.popular') },
+          { id: 'soon', label: t('nav.soon') },
+        ]}
+      />
 
       {/* Hero Section */}
-      <Hero onSearch={handleSearch} initialQuery={searchQuery} />
+      <Page id="top" first>
+        <Hero onSearch={handleSearch} initialQuery={searchQuery} />
+      </Page>
 
       {/* Results Section */}
       {showRecommendations && (
-        <div id="results" className="scroll-mt-20">
+        <Page id="results">
           {/* Filters */}
           <div className="max-w-7xl mx-auto px-4">
             <Filters
@@ -125,27 +138,27 @@ export default function Home() {
             query={searchQuery}
             showTrending={filters.showTrending && !searchQuery}
           />
-        </div>
+        </Page>
       )}
 
       {/* Categories Section */}
-      <div id="categories">
+      <Page id="categories">
         <Categories onCategoryClick={handleCategoryClick} />
-      </div>
+      </Page>
 
       {/* Trending Section */}
-      <div id="trending">
+      <Page id="trending">
         <Recommendations
           tools={getTrendingTools(aiTools, 6)}
           title={t('page.popularNow')}
           subtitle={t('page.popularNowSub')}
           showTrending={true}
         />
-      </div>
+      </Page>
 
       {/* Features Section - Structure for future */}
-      <section className="py-20 px-4 bg-gradient-to-b from-transparent to-dark-100/50">
-        <div className="max-w-7xl mx-auto">
+      <Page id="soon" className="!justify-between">
+        <div className="max-w-7xl mx-auto px-4 py-20 w-full">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-fg mb-4">
               {t('soon.title1')} <span className="gradient-text">{t('soon.accent')}</span>
@@ -180,10 +193,8 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Footer */}
-      <Footer />
+        <Footer />
+      </Page>
     </main>
   );
 }

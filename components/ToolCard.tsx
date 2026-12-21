@@ -24,7 +24,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
       
       {/* Trending badge */}
       {tool.trending && (
-        <div className="absolute top-4 right-4 flex items-center gap-1 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs px-2 py-1 rounded-full">
+        <div className="absolute top-4 right-4 flex items-center gap-1 bg-gradient-to-r from-a1 to-a2 text-white text-xs px-2 py-1 rounded-full">
           <TrendingUp className="w-3 h-3" />
           {t('card.popular')}
         </div>
@@ -68,7 +68,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
           <div>
             <span className={`text-xs px-3 py-1 rounded-full font-medium ${
               tool.pricing === 'Free' 
-                ? 'bg-green-500/20 text-green-400 border border-green-500/30'
+                ? 'bg-a3/15 text-a3 border border-a3/30'
                 : tool.pricing === 'Freemium'
                 ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                 : 'bg-purple-500/20 text-purple-400 border border-purple-500/30'

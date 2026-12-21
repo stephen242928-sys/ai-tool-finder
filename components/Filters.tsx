@@ -127,7 +127,7 @@ export default function Filters({ filters, onFilterChange, totalResults }: Filte
             onClick={handleTrendingToggle}
             className={`w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
               filters.showTrending
-                ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg shadow-orange-500/30'
+                ? 'bg-gradient-to-r from-a1 to-a2 text-white shadow-lg shadow-a1/30'
                 : 'bg-fg/5 border border-fg/10 text-fg/80 hover:bg-fg/5'
             }`}
           >

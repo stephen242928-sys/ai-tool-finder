@@ -13,6 +13,7 @@ function ru(n: number, one: string, few: string, many: string): string {
 }
 
 const en = {
+  'page.results': 'Results',
   'nav.explore': 'Home',
   'nav.categories': 'Categories',
   'nav.popular': 'Popular',
@@ -24,7 +25,6 @@ const en = {
   'nav.signIn': 'Sign In',
   'theme.light': 'Light theme',
   'theme.dark': 'Dark theme',
-  'palette.label': 'Color palette',
   'lang.label': 'Language',
 
   'hero.badge': ({ n }: Params) => `Discover ${n} AI tools and counting`,
@@ -109,6 +109,7 @@ const en = {
 export type TKey = keyof typeof en;
 
 const uz: Record<TKey, Entry> = {
+  'page.results': 'Natijalar',
   'nav.explore': 'Bosh sahifa',
   'nav.categories': 'Kategoriyalar',
   'nav.popular': 'Mashhur',
@@ -120,7 +121,6 @@ const uz: Record<TKey, Entry> = {
   'nav.signIn': 'Kirish',
   'theme.light': "Yorug' tema",
   'theme.dark': "Qorong'i tema",
-  'palette.label': 'Rang palitrasi',
   'lang.label': 'Til',
 
   'hero.badge': ({ n }) => `${n} ta AI vosita va ro'yxat kengayib bormoqda`,
@@ -203,6 +203,7 @@ const uz: Record<TKey, Entry> = {
 };
 
 const ruDict: Record<TKey, Entry> = {
+  'page.results': 'Результаты',
   'nav.explore': 'Главная',
   'nav.categories': 'Категории',
   'nav.popular': 'Популярное',
@@ -214,7 +215,6 @@ const ruDict: Record<TKey, Entry> = {
   'nav.signIn': 'Войти',
   'theme.light': 'Светлая тема',
   'theme.dark': 'Тёмная тема',
-  'palette.label': 'Цветовая палитра',
   'lang.label': 'Язык',
 
   'hero.badge': ({ n }) => `${n} ${ru(Number(n), 'ИИ-инструмент', 'ИИ-инструмента', 'ИИ-инструментов')}, и список растёт`,
